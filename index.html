@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolución de Problemas Físicos</title>
+    <link rel="stylesheet" href="style.css">
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <main>
+        <header>
+            <h1>Resolución de Problemas de Decaimiento y Enfriamiento</h1>
+            <p>Calcula la propagación del error para la edad de un fósil y el tiempo de muerte de un cuerpo.</p>
+        </header>
+
+        <section class="problem-section">
+            <h2>1. Decaimiento Radiactivo del Carbono-14</h2>
+            <p>La edad de un material se estima con la función exponencial: $f(t) = f(0)e^{kt}$.</p>
+            <div class="input-group">
+                <label for="c14_half_life">Vida media (años):</label>
+                <input type="number" id="c14_half_life" value="5730">
+            </div>
+            <div class="input-group">
+                <label for="c14_percentage">Porcentaje restante (%):</label>
+                <input type="number" id="c14_percentage" value="77.45">
+            </div>
+            <div class="input-group">
+                <label for="c14_half_life_error">Error en vida media (años):</label>
+                <input type="number" id="c14_half_life_error" value="30">
+            </div>
+            <div class="input-group">
+                <label for="c14_percentage_error">Error en porcentaje (%):</label>
+                <input type="number" id="c14_percentage_error" value="0.5">
+            </div>
+            <button onclick="solveC14()">Calcular Edad y Error</button>
+            <div class="results-box" id="results_c14">
+                <p><strong>Edad Estimada (t):</strong> <span id="c14_age">...</span> años</p>
+                <p><strong>Error de la Edad (Δt):</strong> <span id="c14_error">...</span> años</p>
+            </div>
+        </section>
+
+        <section class="problem-section">
+            <h2>2. Ley de Enfriamiento de Newton</h2>
+            <p>La temperatura de un objeto se modela como: $T(t) = T_s + (T_0 - T_s)e^{-kt}$.</p>
+            <div class="input-group">
+                <label for="newton_T1">T° inicial (F):</label>
+                <input type="number" id="newton_T1" value="98.6">
+            </div>
+            <div class="input-group">
+                <label for="newton_T2">T° a 1h (F):</label>
+                <input type="number" id="newton_T2" value="78.0">
+            </div>
+            <div class="input-group">
+                <label for="newton_Ts">T° ambiente (F):</label>
+                <input type="number" id="newton_Ts" value="69.0">
+            </div>
+            <div class="input-group">
+                <label for="newton_time">Tiempo de medición (min):</label>
+                <input type="number" id="newton_time" value="60">
+            </div>
+            <button onclick="solveNewton()">Calcular T. de Muerte</button>
+            <div class="results-box" id="results_newton">
+                <p><strong>Tiempo transcurrido (t):</strong> <span id="newton_death_time">...</span> horas</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
